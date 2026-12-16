@@ -76,6 +76,22 @@ Additional modelling approaches are included in the analysis script.
 
 ## 06. Experimental Results
 
+### Germination Response
+
+![Germination rate](germination.png)
+
+### Root Growth Response
+
+![Root growth](roots.png)
+
+### Hypocotyl Growth Response
+
+![Hypocotyl growth](hypocotyls.png)
+
+### Comparative Dose–Response Analysis
+
+![Comparative response](comparison.png)
+
 ### Descriptive statistics
 
 | Extract concentration | Germination | Mean root length (cm) | Mean hypocotyl length (cm) |
