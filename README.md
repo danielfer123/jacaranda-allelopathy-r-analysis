@@ -1,22 +1,186 @@
-# Jacaranda extract and amaranth seedlings
-UNAM · Plant physiology coursework · November 2026
+# Allelopathic Effects of Jacaranda mimosifolia on Amaranth Seedlings
 
-Daniel Fernando Angulo Cerón, Juan Antonio Jasso Moreno and Jesús Armando López Soto.
-Daniel contributed to design and execution, ImageJ measurement, R programming, analysis, figures and report preparation in LaTeX.
+![R](https://img.shields.io/badge/R-Statistical_Computing-276DC3?logo=r)
+![ImageJ](https://img.shields.io/badge/ImageJ-Image_Analysis-00A98F)
+![Biology](https://img.shields.io/badge/Plant_Physiology-Experimental_Biology-2E7D32)
+![UNAM](https://img.shields.io/badge/UNAM-Faculty_of_Sciences-003B5C)
 
-## Question
-How did germination and seedling length vary across five extract concentrations after two weeks? Each concentration had three Petri dishes with ten seeds each. Of 150 seeds, 123 germinated. At 25% extract, mean root length across germinated seedlings was 0.78 cm versus 4.07 cm in the control.
+**Undergraduate Experimental Biology Project | November 2026**
 
-## Run the supplementary review
-Open jacaranda.Rproj and run `source("review.R")` or run `Rscript review.R` from the project root. Base R checks dish counts, summarises lengths, tests dish-level outcomes and plots dish means. The reference CSV files in results were calculated independently in Python. The supplementary R code has not been runtime-tested.
+Faculty of Sciences — National Autonomous University of Mexico (UNAM)
 
-## Files
-- data/germinacion_semillas.csv — one row per seed. Semilla is the within-dish index and Germino indicates germination (1 = yes).
-- data/germinacion_cajas.csv — dish totals planted, germinated and ungerminated, with germination percentage.
-- data/datos_plantulas.csv — germinated seedlings only. Raiz and Hipocotilo are ImageJ lengths in cm. Plantula indexes seedlings within a dish. Do not assume it matches Semilla.
-- Concentracion is extract percentage, Replica is the replicate number and Caja identifies the dish.
-- report/report.pdf — original Spanish group report.
-- original/analisis.R — original Spanish coursework script. Run separately from data/ after reviewing its automatic package installation step. It includes additional exploratory models.
+---
 
-## Interpretation
-The original report tests individual lengths. Seedlings share dishes. As a sensitivity check, using one mean per dish gives approximate Kruskal–Wallis p-values of 0.035 for roots and 0.182 for hypocotyls. Germination by dish gives 0.881. These exploratory omnibus tests have just three dishes per group and do not establish pairwise differences. No licence for redistribution is specified.
+## 01. Project Overview
+
+This project investigates the allelopathic effects of *Jacaranda mimosifolia* extracts on the germination and early development of amaranth seedlings.
+
+The study combines experimental plant physiology, digital image analysis and statistical programming in R to investigate plant–plant chemical interactions and their influence on early growth.
+
+## 02. Research Objectives
+
+- Evaluate the effects of different extract concentrations on seed germination.
+- Quantify changes in root and hypocotyl development.
+- Compare physiological responses across experimental treatments.
+- Apply statistical methods to investigate treatment differences.
+- Evaluate the influence of experimental design on statistical inference.
+
+## 03. Experimental Design
+
+| Parameter | Description |
+|---|---|
+| Experimental approach | Controlled germination experiment |
+| Extract source | Jacaranda mimosifolia |
+| Target organism | Amaranth |
+| Extract concentrations | 0%, 25%, 50%, 75%, 100% |
+| Experimental units | 15 Petri dishes |
+| Replicates per treatment | 3 |
+| Total seeds | 150 |
+| Germinated seedlings | 123 |
+| Experimental duration | 14 days |
+| Measurement units | Centimetres |
+| Image analysis | ImageJ |
+| Statistical software | R / RStudio |
+
+## 04. Technical Toolkit
+
+| Tool | Application |
+|---|---|
+| R | Statistical computing |
+| RStudio | Analysis environment |
+| ImageJ | Digital measurement of plant structures |
+| tidyverse | Data manipulation |
+| ggplot2 | Scientific visualisation |
+| car | Statistical assumption testing |
+| rstatix | Statistical comparisons |
+| FSA | Dunn's multiple comparisons |
+| lme4 | Mixed-effects modelling |
+| emmeans | Estimated marginal means |
+| LaTeX | Scientific writing and typesetting |
+
+## 05. Statistical Methodology
+
+The analytical workflow includes:
+
+- Data preparation and descriptive statistics.
+- Shapiro–Wilk normality tests.
+- Levene's test for homogeneity of variance.
+- One-way ANOVA and Welch's ANOVA.
+- Kruskal–Wallis non-parametric tests.
+- Dunn's post-hoc comparisons with Holm adjustment.
+- Exploratory mixed-effects models.
+- Binomial and quasibinomial modelling of germination.
+
+The original report focuses on non-parametric comparisons.
+Additional modelling approaches are included in the analysis script.
+
+## 06. Experimental Results
+
+### Descriptive statistics
+
+| Extract concentration | Germination | Mean root length (cm) | Mean hypocotyl length (cm) |
+|---|---:|---:|---:|
+| Control (0%) | 83.33% | 4.071 | 3.615 |
+| 25% | 83.33% | 0.780 | 3.480 |
+| 50% | 80.00% | 0.615 | 2.990 |
+| 75% | 86.67% | 1.399 | 2.736 |
+| 100% | 76.67% | 0.953 | 2.144 |
+
+### Key Findings
+
+- Mean root length was approximately **81% lower** at the 25% extract concentration compared with the control.
+- Germination rates ranged from 76.67% to 86.67%.
+- Mean hypocotyl length decreased progressively with increasing extract concentration.
+- Root growth exhibited a non-linear response across treatments.
+
+## 07. Statistical Interpretation and Limitations
+
+Seedlings grown within the same Petri dish shared experimental conditions and may exhibit correlated responses.
+
+To explore the influence of the experimental unit, an additional sensitivity analysis was conducted using dish-level means.
+
+| Response variable | Seedling-level p-value | Dish-level p-value |
+|---|---:|---:|
+| Germination | — | 0.881 |
+| Root length | < 0.001 | 0.035 |
+| Hypocotyl length | < 0.001 | 0.182 |
+
+These exploratory Kruskal–Wallis comparisons highlight the importance of accounting for experimental independence.
+
+The limited number of independent replicates per treatment should be considered when interpreting the results.
+
+Future research could incorporate additional independent replicates and further evaluation of mixed-effects models.
+
+## 08. Repository Contents
+
+| File | Description |
+|---|---|
+| [analisis.R](analisis.R) | Original statistical analysis script |
+| [review.R](review.R) | Supplementary statistical review |
+| [datos_plantulas.csv](datos_plantulas.csv) | Individual seedling measurements |
+| [germinacion_cajas.csv](germinacion_cajas.csv) | Dish-level germination data |
+| [germinacion_semillas.csv](germinacion_semillas.csv) | Individual seed germination records |
+| [dish_means.csv](dish_means.csv) | Experimental unit summaries |
+| [seedling_means.csv](seedling_means.csv) | Treatment-level descriptive statistics |
+| [jacaranda.Rproj](jacaranda.Rproj) | RStudio project |
+| [report.pdf](report.pdf) | Original scientific report in Spanish |
+
+## 09. Reproducibility
+
+### Requirements
+
+- R
+- RStudio
+- Required R packages listed in the original analysis script
+
+### Running the original analysis
+
+1. Download or clone this repository.
+2. Open `jacaranda.Rproj` in RStudio.
+3. Review the package installation instructions in `analisis.R`.
+4. Execute the analysis from the repository root.
+
+```r
+source("analisis.R")
+```
+
+The supplementary review script requires path adjustments for the current repository structure and is pending runtime verification.
+
+## 10. Research Contributions
+
+### Daniel Fernando Angulo Cerón
+
+- Experimental design and implementation.
+- Digital image analysis using ImageJ.
+- Data processing and statistical programming in R.
+- Scientific data visualisation.
+- Statistical interpretation.
+- Scientific writing and LaTeX typesetting.
+
+### Project Authors
+
+- Daniel Fernando Angulo Cerón
+- Juan Antonio Jasso Moreno
+- Jesús Armando López Soto
+
+**Institution:** Universidad Nacional Autónoma de México (UNAM)
+
+**Faculty:** Faculty of Sciences
+
+**Course:** Plant Physiology
+
+**Year:** 2026
+
+---
+
+## About the Author
+
+**Daniel Fernando Angulo Cerón**
+
+Biology student with interests in Earth observation, geospatial analysis, environmental data science, biodiversity conservation and international climate cooperation.
+
+[LinkedIn Profile](https://www.linkedin.com/in/danielangulo95/)
+
+---
+
+*This repository documents an undergraduate educational project. The findings should be interpreted within the limitations of the experimental design.*
