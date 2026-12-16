@@ -160,7 +160,58 @@ Future research could incorporate additional independent replicates and further 
 source("analisis.R")
 ```
 
-The supplementary review script requires path adjustments for the current repository structure and is pending runtime verification.
+### Running the supplementary analysis
+
+```r
+source("review.R")
+```
+
+The supplementary script verifies dataset consistency,
+calculates dish-level means and performs additional
+non-parametric statistical comparisons.
+
+### Execution Environment
+
+Both analysis scripts were successfully executed
+in Posit Cloud.
+
+| Component | Version |
+|---|---|
+| R | 4.6.2 |
+| Operating System | Ubuntu 24.04.5 LTS |
+| tidyverse | 2.0.0 |
+| ggplot2 | 4.0.5 |
+| lme4 | 2.1-0 |
+| lmerTest | 3.2-1 |
+| emmeans | 2.0.5 |
+| rstatix | 1.1.0 |
+| FSA | 0.10.2 |
+
+### Generated Outputs
+
+The original analysis generates five figures,
+including growth boxplots, germination rates
+and statistical diagnostic plots.
+
+The supplementary analysis generates:
+
+- Dish-level summary statistics.
+- Graphical comparisons of experimental units.
+- Kruskal–Wallis statistical test results.
+
+### Model Diagnostics
+
+The binomial mixed-effects model for seed
+germination produced a singular fit, confirmed
+using `lme4::isSingular()`.
+
+The estimated random-intercept variance for
+Petri dishes was zero.
+
+This finding highlights the importance of
+evaluating model complexity, experimental
+replication and statistical assumptions
+when interpreting biological data.
 
 ## 10. Research Contributions
 
