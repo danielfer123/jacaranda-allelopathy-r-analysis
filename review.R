@@ -1,7 +1,7 @@
 # Run from the repository root. Base R only.
-p <- read.csv("data/datos_plantulas.csv")
-d <- read.csv("data/germinacion_cajas.csv")
-s <- read.csv("data/germinacion_semillas.csv")
+p <- read.csv("datos_plantulas.csv")
+d <- read.csv("germinacion_cajas.csv")
+s <- read.csv("germinacion_semillas.csv")
 stopifnot(nrow(p)==123, nrow(d)==15, nrow(s)==150, !anyDuplicated(d$Caja))
 for (i in seq_len(nrow(d))) {
   id <- d$Caja[i]
